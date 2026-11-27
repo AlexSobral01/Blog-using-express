@@ -15,14 +15,20 @@ const User = require('./users/user');
 
 app.set('view engine', 'ejs');
 
-// app.use(session({
-//   secret: "qualquercoisa", cookie: { maxAge: 30000 }
-// }))
+  if (!process.env.SESSION_SECRET) {
+    throw new Error('SESSION_SECRET não definida no .env')
+  }
+
 app.use(session({
-  secret: 'keyboard cat',
+  secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: true,
-  cookie: { secure: false, maxAge: 30000 }
+  cookie: {
+    secure: false,
+    httpOnly: true,
+    sameSite: 'lax',
+    maxAge: 24 * 60 * 60 * 1000
+  }
 }))
 
 app.use(express.static('public'));
