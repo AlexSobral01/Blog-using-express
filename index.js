@@ -2,6 +2,7 @@ const express = require('express');
 const app = express();
 const bodyParser = require('body-parser');
 const session = require('express-session');
+require('dotenv').config();
 const connection = require('./database/database');
 
 const categoriesController = require('./categories/CategoriesController')
