@@ -36,11 +36,6 @@ app.use(express.static('public'));
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(bodyParser.json());
 
-connection
-  .authenticate()
-  .then(() => {})
-  .catch((error) => console.log(error))
-
 app.use('/', categoriesController);
 app.use('/', articlesController);
 app.use('/', usersController);
@@ -93,4 +88,14 @@ app.get('/category/:slug', (req, res) => {
   }).catch((err) => res.redirect('/'))
 })
 
-app.listen(8080, () => {})
+connection
+  .authenticate()
+  .then(() => connection.sync())
+  .then(() => {
+    app.listen(8080, () => {
+      console.log('Blog rodando em http://localhost:8080');
+    });
+  })
+  .catch((error) => {
+    console.error('Erro ao iniciar o blog:', error);
+  });
