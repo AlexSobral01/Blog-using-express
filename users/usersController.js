@@ -14,7 +14,7 @@ router.get('/admin/users/create',adminAuth, (req, res) => {
   res.render('admin/users/create');
 })
 
-router.post('/users/create', (req, res) => {
+router.post('/users/create', adminAuth, (req, res) => {
   const email = req.body.email;
   const password = req.body.password;
  
@@ -60,21 +60,33 @@ router.post('/authenticate', (req, res) => {
         req.session.user = {
           id: user.id,
           email: user.email
-        }
-        res.redirect('/admin/articles')
+        };
+
+        // espera a sessão ser gravada no banco antes de redirecionar
+        req.session.save((err) => {
+          if (err) {
+            console.error(err);
+            return res.redirect('/login');
+          }
+          res.redirect('/admin/articles');
+        });
       } else {
-        res.redirect('/login')
+        res.redirect('/login');
       }
     } else {
-      res.redirect('/login')
+      res.redirect('/login');
     }
   })
-  .catch((err) => {})
+  .catch((err) => {
+    console.error(err);
+    res.redirect('/login');
+  });
 });
 
 router.get('/logout', (req, res) => {
-  req.session.user = undefined;
-  res.redirect('/')
-})
+  req.session.destroy(() => {
+    res.redirect('/');
+  });
+});
 
 module.exports = router;
