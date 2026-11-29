@@ -75,10 +75,24 @@ personal-blog-express/
 
 ### Architecture Overview
 
+![HOME](<Captura de tela 2026-11-29 034314.png>)
+
 The project follows a modular structure, separating the responsibilities of each part of the application.
 
 - **Articles:** Contains the structure related to articles and their routes.
+<br>
+
+![alt text](<Captura de tela 2026-11-29 033813.png>)
+
+![alt text](<Captura de tela 2026-11-29 034241.png>)
+<br>
+
 - **Categories:** Responsible for organizing and managing categories.
+
+![alt text](<Captura de tela 2026-11-29 033910.png>)
+![alt text](<Captura de tela 2026-11-29 033936.png>)
+<br>
+
 - **Users:** Handles the structure related to users.
 - **Database:** Responsible for configuring the database connection.
 - **Views:** Contains the EJS templates used for page rendering.
