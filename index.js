@@ -92,10 +92,16 @@ connection
   .authenticate()
   .then(() => connection.sync())
   .then(() => {
-    app.listen(8080, () => {
-      console.log('Blog rodando em http://localhost:8080');
-    });
+    console.log('Banco conectado com sucesso');
+
+    if (!process.env.VERCEL) {
+      app.listen(8080, () => {
+        console.log('Blog rodando em http://localhost:8080');
+      });
+    }
   })
   .catch((error) => {
     console.error('Erro ao iniciar o blog:', error);
   });
+
+module.exports = app;
